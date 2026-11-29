@@ -18664,6 +18664,35 @@ const apps: RawApp[] = [
     ],
   },
   {
+    id: 'com.feeyo.vz.pro.cdm',
+    name: '飞常准业内版',
+    groups: [
+      {
+        key: 1,
+        name: '开屏广告',
+        fastQuery: true,
+        matchTime: 10000,
+        actionMaximum: 1,
+        actionMaximumKey: 0,
+        resetMatch: 'app',
+        priorityTime: 10000,
+        rules: [
+          {
+            key: 0,
+            matches:
+              '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
+          },
+          {
+            key: 1,
+            matches:
+              '@View[clickable=true][width<160 && height<160] - [width>=720] <2 FrameLayout[childCount=3] < * < [vid="splashAdContainer"]',
+            snapshotUrls: 'https://i.gkd.li/i/35538338',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'com.feicui.vdhelper',
     name: '翡翠视频',
     groups: [
@@ -47544,6 +47573,7 @@ const apps: RawApp[] = [
           '.guild.base.QPublicFragmentActivityForMainWebActivity', //频道页
           'com.qzone.reborn.base.QZoneShellActivity', //空友爱看页
           '.activity.SplashActivity', //空间动态页
+          '.activity.QPublicTransFragmentActivity', //频道短视频页
         ],
         rules: [
           {
@@ -47557,6 +47587,7 @@ const apps: RawApp[] = [
               //选择器1️⃣
               'https://i.gkd.li/i/30876372',
               'https://i.gkd.li/i/33749525',
+              'https://i.gkd.li/i/35554371',
 
               //选择器2️⃣
               'https://i.gkd.li/i/21947672',
@@ -47596,6 +47627,7 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/28942736',
               'https://i.gkd.li/i/30876374',
               'https://i.gkd.li/i/33749584',
+              'https://i.gkd.li/i/35554352', // 关闭这条
             ],
             exampleUrls: [
               'https://e.gkd.li/62772b6a-f349-4701-8c1d-5bfa08a4f6c9',
@@ -47615,6 +47647,7 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/28942737',
               'https://i.gkd.li/i/30876376',
               'https://i.gkd.li/i/33749791',
+              'https://i.gkd.li/i/35554291',
             ],
             exampleUrls: [
               'https://e.gkd.li/a5da537d-d1cc-4420-a9a4-3329cf4a8fad',
