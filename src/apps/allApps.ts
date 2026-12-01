@@ -15703,10 +15703,13 @@ const apps: RawApp[] = [
             name: '小说阅读页',
             activityIds: '.reader.ui.ReaderActivity',
             matches: [
-              '[text="开启推送通知"][visibleToUser=true]',
+              '[text="开启推送提醒" || text="开启推送通知"][visibleToUser=true]',
               '[text="取消"][visibleToUser=true]',
             ],
-            snapshotUrls: 'https://i.gkd.li/i/27190449',
+            snapshotUrls: [
+              'https://i.gkd.li/i/27190449',
+              'https://i.gkd.li/i/35578824',
+            ],
           },
           {
             key: 2,
@@ -27897,6 +27900,35 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/35119491',
             exampleUrls:
               'https://e.gkd.li/3c25da6d-bc0d-420d-9362-c8bb1edf322b',
+          },
+        ],
+      },
+      {
+        key: 11,
+        name: '功能类-[上滑]继续看短剧',
+        desc: '出现 广告 时上滑跳过, ①读秒结束后[上滑]',
+        rules: [
+          {
+            key: 1,
+            name: '①读秒结束后[上滑]',
+            fastQuery: true,
+            swipeArg: {
+              start: {
+                x: 'screenWidth/2',
+                y: 'screenHeight * 0.7',
+              },
+              end: {
+                x: 'screenWidth/2',
+                y: 'screenHeight * 0.3',
+              },
+              duration: 200,
+            },
+            activityIds: 'com.yxcorp.gifshow.detail.PhotoDetailActivity',
+            matches: '[text="上滑继续观看短剧"][visibleToUser=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35619315',
+            excludeSnapshotUrls: 'https://i.gkd.li/i/35619320', //读秒未结束
+            exampleUrls:
+              'https://e.gkd.li/f5557427-9a17-4a7c-82de-d2d3ebdcfa9d',
           },
         ],
       },
@@ -41160,6 +41192,22 @@ const apps: RawApp[] = [
           },
         ],
       },
+      {
+        key: 31,
+        name: '全屏广告-连续签到弹窗',
+        desc: '用户任务中心, 点击x掉弹窗',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.browser.WeiboBrowser',
+            matches:
+              '@TextView <3 View < View <2 WebView[text="用户任务中心"] < WebView < [vid="webview_container"]',
+            snapshotUrls: 'https://i.gkd.li/i/35618150',
+            exampleUrls:
+              'https://e.gkd.li/d1c32315-a360-440d-8a87-d0e810a01377',
+          },
+        ],
+      },
     ],
   },
   {
@@ -45293,12 +45341,13 @@ const apps: RawApp[] = [
             resetMatch: 'app',
             activityIds: 'com.taobao.tao.welcome.Welcome',
             matches:
-              '@ImageView[desc="图片"][childCount=0][clickable=true][visibleToUser=true][width<180&&height<180] <<n [vid="poplayer_native_state_id"]',
+              '@ImageView[desc="图片" || desc="关闭按钮"][childCount=0][clickable=true][visibleToUser=true][width<180 && height<180] <<n [vid="poplayer_native_state_id"]',
             exampleUrls:
               'https://e.gkd.li/5c77eaf1-b4dc-48c9-96af-131ae9644ffa',
             snapshotUrls: [
               'https://i.gkd.li/i/18218537',
               'https://i.gkd.li/i/20277438',
+              'https://i.gkd.li/i/35575970', // desc="关闭按钮"
             ],
           },
           {
@@ -65043,6 +65092,21 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/34363614',
             exampleUrls:
               'https://e.gkd.li/6559f724-c2e9-4f29-b13e-474ff78ead5d',
+          },
+        ],
+      },
+      {
+        key: 35,
+        name: '全屏广告-视频暂停时的广告',
+        desc: 'x掉',
+        rules: [
+          {
+            activityIds:
+              'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
+            matches: '@[clickable=true] > [desc="关闭暂停页"] + Button',
+            snapshotUrls: 'https://i.gkd.li/i/35617837',
+            exampleUrls:
+              'https://e.gkd.li/6caaac84-332b-4027-8f43-28cbf717c409',
           },
         ],
       },
