@@ -18875,6 +18875,29 @@ const apps: RawApp[] = [
     ],
   },
   {
+    id: 'com.fenbi.android.yingyu',
+    name: '粉笔四六级',
+    groups: [
+      {
+        key: 1,
+        name: '功能类-每日自动[打卡]',
+        desc: '点击1次[立即打卡]',
+        rules: [
+          {
+            fastQuery: true,
+            actionMaximum: 1,
+            resetMatch: 'app',
+            activityIds: '.tab.YYHomeActivity',
+            matches: '[vid="signImmediatelyView"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35741201',
+            exampleUrls:
+              'https://e.gkd.li/02d8e303-d974-4ceb-a5f4-7a4148f96a53',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'com.fenbi.android.zhaojiao',
     name: '粉笔教师',
     groups: [
@@ -27937,6 +27960,7 @@ const apps: RawApp[] = [
   {
     id: 'com.kuangxiangciweimao.novel',
     name: '刺猬猫阅读',
+    // 快查根模板: `[id="app"] <<2 WebView <<4 [id="android:id/content"]`
     groups: [
       {
         key: 0,
@@ -27989,6 +28013,51 @@ const apps: RawApp[] = [
             activityIds: '.activity.frame.MainFrameActivity',
             matches: 'Button[text="签到"]',
             snapshotUrls: 'https://i.gkd.li/i/16897712',
+          },
+        ],
+      },
+      {
+        key: 3,
+        name: '全屏广告-Sigmob[广告商]',
+        fastQuery: true,
+        activityIds: 'com.sigmob.sdk.base.common.PortraitTransparentAdActivity',
+        rules: [
+          {
+            key: 0,
+            name: '跳过按钮',
+            matches:
+              '@[text="跳过"][visibleToUser=true] <<(5-n) [id="ad_area"] <<2 * -> View[index=parent.childCount.minus(1)][getChild(1).text="广告"] <n [id="app"] <<2 WebView <<4 [id="android:id/content"]',
+            snapshotUrls: 'https://i.gkd.li/i/35687946',
+            exampleUrls:
+              'https://e.gkd.li/89a22351-7897-4ab2-8583-c5e84a6460d4',
+          },
+          {
+            key: 1,
+            name: 'x按钮',
+            matches:
+              '@TextView[width<105 && height<105][text=""] - [text="反馈"][visibleToUser=true] < [id="ad_area"] <<2 * -> View[index=parent.childCount.minus(1)][getChild(1).text="广告"] <n [id="app"] <<2 WebView <<4 [id="android:id/content"]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/35688301', // 倒计时ing...
+              'https://i.gkd.li/i/35688041',
+            ],
+            exampleUrls:
+              'https://e.gkd.li/454ff9fe-ba54-41ca-9e7e-7d1e5536d630',
+          },
+        ],
+      },
+      {
+        key: 4,
+        name: '功能类-自动关闭看视频领奖励',
+        desc: '检测[^观看视频 & $奖励] -> [下次再看]',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.activity.my.mission.MissionActivity',
+            matches:
+              '[text^="观看视频"][text$="奖励"][visibleToUser=true] +2 * > LinearLayout > TextView[text="下次再看"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35688580',
+            exampleUrls:
+              'https://e.gkd.li/42091f52-373e-49dd-b445-e4979f2dfb5b',
           },
         ],
       },
@@ -36286,6 +36355,28 @@ const apps: RawApp[] = [
           {
             matches: '[vid="iv_native_dislike"]',
             snapshotUrls: 'https://i.gkd.li/i/13400177',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'com.pangqing.weiqi101app',
+    name: '101围棋',
+    groups: [
+      {
+        key: 1,
+        name: '更新提示',
+        desc: '点击[取消]',
+        matchTime: 10000,
+        actionMaximum: 1,
+        resetMatch: 'app',
+        rules: [
+          {
+            activityIds: '.MainActivity',
+            matches:
+              '[desc="发现新版本"] < View + View > [clickable=true][desc="取消"]',
+            snapshotUrls: 'https://i.gkd.li/i/35743227',
           },
         ],
       },
@@ -50675,8 +50766,10 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/14782884',
               'https://i.gkd.li/i/12813235',
               'https://i.gkd.li/i/14782897',
-              'https://i.gkd.li/i/17182889',
+              'https://i.gkd.li/i/35698900',
             ],
+            exampleUrls:
+              'https://e.gkd.li/5c1d176a-8079-49fe-bd20-559e4f43273b',
           },
           {
             key: 1,
@@ -50687,7 +50780,16 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/24359526',
           },
           {
-            key: 2, //无快查
+            key: 2,
+            activityIds: 'com.x.android.main.MainActivity',
+            matches:
+              '@[desc="广告选项"][clickable=true] - [visibleToUser=false] >6 [text="广告"]',
+            snapshotUrls: 'https://i.gkd.li/i/35698390',
+            excludeSnapshotUrls:
+              'https://e.gkd.li/ec4acf78-2425-4398-ae26-1da0a2f3e060',
+          },
+          {
+            key: 3, //无快查
             activityIds: 'com.x.android.main.MainActivity',
             matches:
               '[text^="Ad" || getChild(0).text$="推广"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
@@ -50714,11 +50816,14 @@ const apps: RawApp[] = [
           },
           {
             key: 11, //无快查
-            preKeys: [2],
+            preKeys: [2, 3],
             activityIds: 'com.x.android.main.MainActivity',
             matches:
-              '@[clickable=true] > [visibleToUser=true][text^="我不喜" || text^="屏蔽" || text^="封鎖" || text^="Block"]',
-            snapshotUrls: 'https://i.gkd.li/i/29085445',
+              '@[clickable=true] > [visibleToUser=true][text^="我不喜" || text^="屏蔽" || text^="封鎖" || text^="Block" || text*="广告不感兴趣"]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/29085445',
+              'https://i.gkd.li/i/35698497',
+            ],
           },
         ],
       },
@@ -50947,10 +51052,19 @@ const apps: RawApp[] = [
         desc: '有时(大部分时候)误杀太大',
         rules: [
           {
+            key: 0,
             fastQuery: true,
             activityIds: 'com.twitter.tweetdetail.TweetDetailActivity',
-            matches: 'RelativeLayout > [vid="content"][visibleToUser=true]',
+            matches: '@[clickable=true] > [text="显示可能的垃圾信息"]',
             snapshotUrls: 'https://i.gkd.li/i/25461441',
+          },
+          {
+            key: 1,
+            activityIds: 'com.x.android.main.MainActivity',
+            matches:
+              '@[clickable=true] > [visibleToUser=true][text="显示可能的垃圾信息"]',
+            snapshotUrls: 'https://i.gkd.li/i/35738279',
+            excludeSnapshotUrls: 'https://i.gkd.li/i/35740612', //已显示...
           },
         ],
       },
@@ -53353,6 +53467,31 @@ const apps: RawApp[] = [
     ],
   },
   {
+    id: 'com.xcgl.chengla',
+    name: '橙啦',
+    groups: [
+      {
+        key: 1,
+        name: '功能类-自动打卡',
+        desc: '首页右上角[学习打卡]',
+        matchTime: 16000,
+        actionMaximum: 1,
+        resetMatch: 'app',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.modules.MainActivity',
+            matches:
+              '[vid="homedaka_status"][text="学习打卡"] - ImageView < @[vid="ll_unclock"][clickable=true] < [vid="viewfliper"]',
+            snapshotUrls: 'https://i.gkd.li/i/35687027',
+            exampleUrls:
+              'https://e.gkd.li/255df8de-63bd-4b72-8997-694206b73be3',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'com.xfani.app',
     name: '稀饭动漫',
     groups: [
@@ -55461,6 +55600,27 @@ const apps: RawApp[] = [
             matches:
               '@Image[childCount=0][width<80 && height<80] < View[childCount=1] < View[childCount=1] - View[childCount=1] > [text="反馈"][visibleToUser=true]',
             snapshotUrls: 'https://i.gkd.li/i/22092803',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'com.xlkj.international.sunri',
+    name: 'Sunri',
+    groups: [
+      {
+        key: 1,
+        name: '全屏广告',
+        desc: 'x掉',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: 'com.ihd.ihardware.MainV2Activity',
+            matches: '[vid="ad_close"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35695694',
+            exampleUrls:
+              'https://e.gkd.li/d41f7e81-431f-4aa2-b524-4c034943ac57',
           },
         ],
       },
@@ -61405,6 +61565,30 @@ const apps: RawApp[] = [
               '[text="LATER"][visibleToUser=true]',
             ],
             snapshotUrls: 'https://i.gkd.li/i/13748858',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'dulang.chatai.can',
+    name: 'AIPro',
+    groups: [
+      {
+        key: 1,
+        name: '通知提示-公告通知',
+        desc: '点击[今日内不再提示]',
+        matchTime: 10000,
+        actionMaximum: 1,
+        resetMatch: 'app',
+        rules: [
+          {
+            activityIds: 'com.androlua.Main',
+            matches:
+              '@[text="今日内不再提示"] -n [text*="公告通知"] < AlertDialog',
+            snapshotUrls: 'https://i.gkd.li/i/35746566',
+            exampleUrls:
+              'https://e.gkd.li/26e56c0f-3a9c-4ce4-87dc-9ad45980d937',
           },
         ],
       },
