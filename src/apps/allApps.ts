@@ -5609,6 +5609,24 @@ const apps: RawApp[] = [
           },
         ],
       },
+      {
+        key: 8,
+        name: '功能类-确认[来历不明的应用]',
+        desc: '点击[继续]',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.PackageInstallerActivity',
+            matches: [
+              '[text^="来历不明的应用"][visibleToUser=true]',
+              '[text="继续"][clickable=true]',
+            ],
+            snapshotUrls: 'https://i.gkd.li/i/35801537',
+            exampleUrls:
+              'https://e.gkd.li/baf70a8b-a8e6-413f-b523-f35e6b323d3c',
+          },
+        ],
+      },
     ],
   },
   {
@@ -15973,6 +15991,22 @@ const apps: RawApp[] = [
               'https://e.gkd.li/0d2d257a-abda-4255-b971-faf06b565cb7',
               'https://e.gkd.li/4fc71629-5b01-4c60-a356-0b89c3b7e162',
             ],
+          },
+          {
+            key: 3,
+            name: '③剧评详情-点击[展开n条回复]',
+            activityIds:
+              'com.dragon.community.impl.comment.playlet.detail.page.CSSPlayletCommentDetailsActivity',
+            matches: '@[clickable=true] > [text^="展开"][text$="条回复"]',
+            snapshotUrls: 'https://i.gkd.li/i/35778727',
+          },
+          {
+            key: 4,
+            name: '③点击[更多]展开长剧评',
+            activityIds: '.component.shortvideo.impl.ShortSeriesActivity',
+            matches:
+              '[text="回复"] -n [vid="content_text"] > [text="更多"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35778731',
           },
         ],
       },
@@ -43559,6 +43593,7 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/14740312', //添加抖音商城到桌面
               'https://i.gkd.li/i/14325749', //开启搜索组件到桌面
               'https://i.gkd.li/i/18009276', //添加火花桌面小组件
+              'https://i.gkd.li/i/35779723', //添加「抖音直播」到手机桌面
             ],
             exampleUrls:
               'https://e.gkd.li/c3980f6b-5459-45fe-b317-5bdc561319dc',
@@ -52906,6 +52941,64 @@ const apps: RawApp[] = [
     ],
   },
   {
+    id: 'com.wish.ycj',
+    name: '云成绩',
+    groups: [
+      {
+        key: 1,
+        name: '开屏广告',
+        fastQuery: true,
+        matchTime: 10000,
+        actionMaximum: 1,
+        actionMaximumKey: 0,
+        resetMatch: 'app',
+        priorityTime: 10000,
+        rules: [
+          {
+            key: 0,
+            matches:
+              '[text*="跳过"][clickable=true][text.length<10][width<500 && height<300]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/35751241',
+              'https://i.gkd.li/i/35751246',
+            ],
+          },
+          {
+            key: 1,
+            matches:
+              '@[clickable=true] > [text*="跳过"][text.length<10][width<500 && height<300]',
+            snapshotUrls: 'https://i.gkd.li/i/35784484',
+          },
+          {
+            key: 2,
+            matches:
+              '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc="virtualNode"] >(3,4) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动" || text="广告"][visibleToUser=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35778200',
+          },
+          {
+            key: 3,
+            matches:
+              '@TextView[text="跳过"] < View <3 View < WebView < WebView < [vid="ptgAdvertLayout"]',
+            snapshotUrls: 'https://i.gkd.li/i/35778201',
+          },
+          {
+            key: 4,
+            position: {
+              left: 'width * -3.068',
+              top: 'height * 0.4492',
+            },
+            excludeMatches: [
+              '[text*="跳过"]', //排除key0
+              'WebView[childCount>0] < WebView < [vid="ptgAdvertLayout"]', //排除key2
+            ],
+            matches: '@[vid="ptg_ad_logo"] > [text="广告"][visibleToUser=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35751243',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'com.wm.dmall',
     name: '多点',
     groups: [
@@ -61583,9 +61676,11 @@ const apps: RawApp[] = [
         resetMatch: 'app',
         rules: [
           {
+            action: 'clickCenter', //不响应 clickable 点击事件
+            actionDelay: 500,
             activityIds: 'com.androlua.Main',
             matches:
-              '@[text="今日内不再提示"] -n [text*="公告通知"] < AlertDialog',
+              '@[text="今日内不再提示"][clickable=true] -n [text*="公告通知"] < AlertDialog',
             snapshotUrls: 'https://i.gkd.li/i/35746566',
             exampleUrls:
               'https://e.gkd.li/26e56c0f-3a9c-4ce4-87dc-9ad45980d937',
