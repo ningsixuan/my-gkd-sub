@@ -15534,6 +15534,14 @@ const apps: RawApp[] = [
               'TextureView < FrameLayout + FrameLayout > TextView[text="关闭"][clickable=true][visibleToUser=true]',
             snapshotUrls: 'https://i.gkd.li/i/34167893',
           },
+          {
+            key: 9,
+            name: '金币奖励弹窗',
+            activityIds: '.pages.main.MainFragmentActivity',
+            matches:
+              '@ImageView[desc*="close"] <n View < View <2 View < ComposeView < [id="android:id/content"]',
+            snapshotUrls: 'https://i.gkd.li/i/35824585',
+          },
         ],
       },
       {
@@ -18709,7 +18717,7 @@ const apps: RawApp[] = [
         name: '开屏广告',
         fastQuery: true,
         matchTime: 10000,
-        actionMaximum: 1,
+        actionMaximum: 3, // 可能没点上
         actionMaximumKey: 0,
         resetMatch: 'app',
         priorityTime: 10000,
@@ -18718,6 +18726,7 @@ const apps: RawApp[] = [
             key: 0,
             matches:
               '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35818023',
           },
           {
             key: 1,
@@ -43505,6 +43514,7 @@ const apps: RawApp[] = [
               '.profile.ui.UserProfileActivity',
               '.detail.ui.DetailActivity',
               '.setting.serverpush.ui.PushSettingManagerActivity',
+              '.search.activity.SearchResultActivity',
             ],
             matches: [
               'TextView[text$="提醒" || text$="通知"][text.length>5][visibleToUser=true]',
@@ -43519,6 +43529,7 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/18419574', // 私信通知
               'https://i.gkd.li/i/18417891', // 朋友消息通知
               'https://i.gkd.li/i/29828761', // 保持现状
+              'https://i.gkd.li/i/35824583', // 搜索结果页
             ],
           },
         ],
@@ -46043,6 +46054,44 @@ const apps: RawApp[] = [
     id: 'com.tencent.androidqqmail',
     name: 'QQ邮箱',
     groups: [
+      {
+        key: -1,
+        name: '开屏广告',
+        fastQuery: true,
+        matchTime: 10000,
+        actionMaximum: 1,
+        actionMaximumKey: 0,
+        resetMatch: 'app',
+        priorityTime: 10000,
+        rules: [
+          {
+            key: 0, //全局开屏-选择器1️⃣
+            matches:
+              '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
+          },
+          {
+            key: 1, //全局开屏-选择器2️⃣
+            matches:
+              '@[name$="View" || name$="LinearLayout"][clickable=true][childCount<3][width<300 && height<200] -(1,2) [text^="互动广告" || text="广告"][visibleToUser=true]',
+          },
+          {
+            key: 2, //全局开屏-选择器4️⃣
+            matches:
+              '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭"][visibleToUser=true]',
+          },
+          {
+            key: 3, //全局开屏-选择器6️⃣
+            matches:
+              '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount=5][parent.desc="virtualNode"] >4 [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动"][visibleToUser=true]',
+          },
+          {
+            key: 4,
+            matches:
+              '[id="android:id/content"][height=prev.height] ImageView[index=0] + @ImageView[clickable=true][width<300 && height<150] + FrameLayout > [text="立即投递"]',
+            snapshotUrls: 'https://i.gkd.li/i/35847766',
+          },
+        ],
+      },
       {
         key: 0,
         name: '分段广告-列表卡片广告',
@@ -51293,6 +51342,28 @@ const apps: RawApp[] = [
     ],
   },
   {
+    id: 'com.unicom.wopay',
+    name: '沃钱包',
+    groups: [
+      {
+        key: 0,
+        name: '全屏广告-弹窗广告',
+        desc: '点击×掉',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: 'com.unicom.wopay.app.MainActivity',
+            matches:
+              '@ImageView[clickable=true][width<120 && height<300] <2 View < View < View < View < FrameLayout < FrameLayout < [id="android:id/content"]',
+            snapshotUrls: 'https://i.gkd.li/i/35824590',
+            exampleUrls:
+              'https://e.gkd.li/3c7c7abf-868b-45a6-8541-027cf22ea7ff',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'com.unionpay',
     name: '云闪付',
     groups: [
@@ -52965,24 +53036,32 @@ const apps: RawApp[] = [
           },
           {
             key: 1,
-            matches:
-              '@[clickable=true] > [text*="跳过"][text.length<10][width<500 && height<300]',
-            snapshotUrls: 'https://i.gkd.li/i/35784484',
+            matches: '[vid="sdm_myoffer_splash_skip_area"][clickable=true]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/35784484',
+              'https://i.gkd.li/i/35847204', // text*="跳过" 不支持快查
+            ],
           },
           {
             key: 2,
+            matches:
+              '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text*="落地页" || text*="三方APP"][visibleToUser=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35850701',
+          },
+          {
+            key: 3,
             matches:
               '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc="virtualNode"] >(3,4) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动" || text="广告"][visibleToUser=true]',
             snapshotUrls: 'https://i.gkd.li/i/35778200',
           },
           {
-            key: 3,
+            key: 4,
             matches:
               '@TextView[text="跳过"] < View <3 View < WebView < WebView < [vid="ptgAdvertLayout"]',
             snapshotUrls: 'https://i.gkd.li/i/35778201',
           },
           {
-            key: 4,
+            key: 5,
             position: {
               left: 'width * -3.068',
               top: 'height * 0.4492',
@@ -57541,6 +57620,19 @@ const apps: RawApp[] = [
           },
         ],
       },
+      {
+        key: 3,
+        name: '青少年模式-未成年人模式提醒',
+        desc: '点击[不再提醒]',
+        activityIds: 'com.cece.app.MainActivity',
+        rules: [
+          {
+            matches:
+              '@[desc="不再提醒"][clickable=true] -n ImageView < [desc^="未成年人模式"][visibleToUser=true] < View[index=parent.childCount.minus(1)] <n * <<(6-n) [id="android:id/content"]',
+            snapshotUrls: 'https://i.gkd.li/i/35824588',
+          },
+        ],
+      },
     ],
   },
   {
@@ -60800,11 +60892,12 @@ const apps: RawApp[] = [
             fastQuery: true,
             activityIds: 'com.baidu.mobads.sdk.api.MobRewardVideoActivity',
             matches:
-              '@ImageView[clickable=true][visibleToUser=true][width<110 && height<110] + RelativeLayout >(2,3) [text="反馈"]',
+              '@ImageView[clickable=true][visibleToUser=true][width<110 && height<110] + RelativeLayout >(1,2,3) [text="反馈"]',
             snapshotUrls: [
               'https://i.gkd.li/i/33430048',
               'https://i.gkd.li/i/33430738',
               'https://i.gkd.li/i/34107321',
+              'https://i.gkd.li/i/35861915',
             ],
           },
           {
@@ -61592,7 +61685,7 @@ const apps: RawApp[] = [
       {
         key: 2,
         name: '全屏广告-弹窗广告',
-        desc: '点击关闭',
+        desc: '点击[x]掉',
         rules: [
           {
             key: 0,
@@ -61600,39 +61693,21 @@ const apps: RawApp[] = [
             matchTime: 10000,
             actionMaximum: 1,
             resetMatch: 'app',
-            activityIds:
+            activityIds: [
               'ctrip.android.publicproduct.home.view.CtripHomeActivity',
-            matches:
-              '@ImageView[clickable=true] < RelativeLayout + RelativeLayout >5 [desc^="广告"] + [text="立即领取"]',
-            exampleUrls:
-              'https://e.gkd.li/00628604-fab9-432c-a70b-343c8c889c23',
-            snapshotUrls: 'https://i.gkd.li/i/16357287',
-          },
-          {
-            key: 1,
-            fastQuery: true,
-            matchTime: 10000,
-            actionMaximum: 1,
-            activityIds: 'ctrip.business.planthome.CtripPlantHomeActivity',
-            matches:
-              '@ImageView[clickable=true][childCount=0][visibleToUser=true] <4 FrameLayout[childCount=4] < FrameLayout < FrameLayout < [id="android:id/content"]',
-            exampleUrls:
-              'https://e.gkd.li/cdc28230-6ea7-4cf7-bef4-a31f7e36eed1',
-            snapshotUrls: 'https://i.gkd.li/i/19050401',
-          },
-          {
-            key: 2,
-            fastQuery: true,
-            matchTime: 10000,
-            actionMaximum: 1,
-            resetMatch: 'app',
-            activityIds:
+              'ctrip.business.planthome.CtripPlantHomeActivity',
               'ctrip.android.publicproduct.home.business.activity.CtripHomeActivity',
+            ],
             matches:
-              '@ImageView[childCount=0][clickable=true][visibleToUser=true][width<120 && height<120] < RelativeLayout[childCount=1] < RelativeLayout[childCount=2] < [id="android:id/content"]',
+              '@ImageView[clickable=true][vid="a"][width<111 && height<111] <<(10-n) [id="android:id/content"]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/16357287',
+              'https://i.gkd.li/i/19050401',
+              'https://i.gkd.li/i/20921664',
+              'https://i.gkd.li/i/35824584',
+            ],
             exampleUrls:
-              'https://e.gkd.li/065da3a4-b746-4ec7-a681-a6fd687c5f70',
-            snapshotUrls: 'https://i.gkd.li/i/20921664',
+              'https://e.gkd.li/4c48c69c-9f46-4349-b230-9ab6f143ffae',
           },
         ],
       },
