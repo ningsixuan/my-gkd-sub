@@ -2342,12 +2342,13 @@ const apps: RawApp[] = [
           {
             key: 3, //无快查
             matches:
-              '[width>parent.width.minus(120)] - @ImageView[clickable=true][width<91 && height<91] -(1,2) TextView[text.length>6] <(1,2,3) FrameLayout[childCount>4][visibleToUser=true]',
+              '[width>parent.width.minus(120)] - @ImageView[clickable=true][width<91 && height<91] -(1,2) TextView[text.length>5] <(1,2,3) FrameLayout[childCount>4][visibleToUser=true]',
             snapshotUrls: [
               'https://i.gkd.li/i/32418084',
               'https://i.gkd.li/i/32418087',
               'https://i.gkd.li/i/32418478',
               'https://i.gkd.li/i/34518515',
+              'https://i.gkd.li/i/35915124', // [text.length>5]
             ],
           },
         ],
@@ -3854,7 +3855,7 @@ const apps: RawApp[] = [
       {
         key: 2,
         name: '评价提示',
-        desc: '①勾选[不再显示] ②点击x掉',
+        desc: '①勾选[不再显示] ②点击[x掉/已阅]',
         fastQuery: true,
         actionMaximum: 1,
         resetMatch: 'app',
@@ -3869,10 +3870,18 @@ const apps: RawApp[] = [
           {
             key: 1,
             name: '②点击x掉',
-            matches: ['[text*="好评"]', '[vid="dialog_close_view"]'],
+            matches: [
+              '[text*="好评"]',
+              '[vid="dialog_close_view" || text="已阅"]',
+            ],
             snapshotUrls: [
               'https://i.gkd.li/i/28805036',
               'https://i.gkd.li/i/29465828', // 已勾选 [checked=true]
+              'https://i.gkd.li/i/35913833', // [text="已阅"]
+            ],
+            exampleUrls: [
+              'https://e.gkd.li/e3cf61b3-bae7-44d2-9845-8c348eab9885',
+              'https://e.gkd.li/9fc3feab-1a6f-4bdb-a984-0577b240ac02',
             ],
           },
         ],
@@ -14907,13 +14916,14 @@ const apps: RawApp[] = [
           {
             key: 2,
             excludeMatches:
-              '[text="去绑定邮箱" || text="历史"][visibleToUser=true]',
+              '[text="去绑定邮箱" || text="历史" || text="去设置密码"][visibleToUser=true]',
             matches:
               '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
             snapshotUrls: 'https://i.gkd.li/i/17687115',
             excludeSnapshotUrls: [
               'https://i.gkd.li/i/23283375',
               'https://i.gkd.li/i/29175754', //搜索历史
+              'https://i.gkd.li/i/35914412', //去设置密码
             ],
           },
           {
@@ -43517,7 +43527,7 @@ const apps: RawApp[] = [
               '.search.activity.SearchResultActivity',
             ],
             matches: [
-              'TextView[text$="提醒" || text$="通知"][text.length>5][visibleToUser=true]',
+              'TextView[text*="提醒" || text*="通知"][text.length>5][visibleToUser=true]',
               '[text="以后再说" || text="暂不开启" || text="禁止" || text="取消" || text="保持现状"][clickable=true]',
             ],
             snapshotUrls: [
@@ -43530,6 +43540,7 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/18417891', // 朋友消息通知
               'https://i.gkd.li/i/29828761', // 保持现状
               'https://i.gkd.li/i/35824583', // 搜索结果页
+              'https://i.gkd.li/i/35880868', // 开启通知不错过朋友消息
             ],
           },
         ],
@@ -65014,25 +65025,33 @@ const apps: RawApp[] = [
       },
       {
         key: 17,
-        name: '功能类-自动点击评论区的[展开更多评论]',
+        name: '功能类-自动[展开更多评论]',
+        desc: '某一条评论详情内, 点击底部的[展开更多评论]',
+        fastQuery: true,
+        activityIds: [
+          'com.bilibili.video.story.StoryVideoActivity',
+          'com.bilibili.video.story.StoryTransparentActivity',
+          'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
+          'com.bilibili.ship.theseus.playlist.UnitedPlaylistActivity',
+        ],
         rules: [
           {
-            fastQuery: true,
-            activityIds: [
-              'com.bilibili.video.story.StoryVideoActivity',
-              'com.bilibili.video.story.StoryTransparentActivity',
-              'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
-              'com.bilibili.ship.theseus.playlist.UnitedPlaylistActivity',
-            ],
+            key: 0,
             matches: '@LinearLayout[clickable=true] > [text="展开更多评论"]',
-            exampleUrls:
-              'https://e.gkd.li/e7b7167e-7623-4079-9f16-fd253f303074',
             snapshotUrls: [
               'https://i.gkd.li/i/22572375',
               'https://i.gkd.li/i/23325508',
               'https://i.gkd.li/i/22573433',
               'https://i.gkd.li/i/23786106',
             ],
+            exampleUrls:
+              'https://e.gkd.li/e7b7167e-7623-4079-9f16-fd253f303074',
+          },
+          {
+            key: 1,
+            matches:
+              '[text="展开更多评论"] < @View[clickable=true][top<prev.bottom.plus(300)] <<n [vid="fl_tab_pager_container"]',
+            snapshotUrls: 'https://i.gkd.li/i/35903934',
           },
         ],
       },
@@ -65287,17 +65306,30 @@ const apps: RawApp[] = [
       },
       {
         key: 26,
-        name: '功能类-折叠评论自动展开',
+        name: '功能类-自动[展开]长评论',
         desc: '字数太多的评论自动点击展开',
+        fastQuery: true,
+        activityIds:
+          'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
         rules: [
           {
-            fastQuery: true,
+            key: 0,
+            name: '①点击[展开]',
+            actionCd: 2000, //防止节点缓存未销毁导致二次触发
+            matches:
+              '@Button[index=parent.childCount.minus(1)][clickable=true][desc*="展开"] <n View[desc!=null] <n View[childCount>5] <n * <<3 ComposeView < [vid="comment_container"]',
+            snapshotUrls: 'https://i.gkd.li/i/35903016',
+            exampleUrls:
+              'https://e.gkd.li/f3415817-7785-4f2f-a8c6-d3acf72cad47',
+          },
+          {
+            key: 1,
+            name: '②坐标点击[展开]',
+            actionCdKey: 0, //共享&优先key0冷却状态
             position: {
               left: 'width * 0.1',
               bottom: 'height * 0.1',
             },
-            activityIds:
-              'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
             matches:
               '[vid="comment_message"][text$="展开"][clickable=true][visibleToUser=true]',
             snapshotUrls: 'https://i.gkd.li/i/25314489',
