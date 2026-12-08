@@ -2291,6 +2291,12 @@ const apps: RawApp[] = [
             matches: '[vid="beizi_interstitial_ad_close_container_rl"]',
             snapshotUrls: 'https://i.gkd.li/i/32038130',
           },
+          {
+            key: 14,
+            activityIds: 'com.meishu.sdk.activity.SdkInterstitialActivity',
+            matches: '[vid="ms_activity_sdk_interstitial_cacel"]',
+            snapshotUrls: 'https://i.gkd.li/i/35992168', //美数sdk
+          },
         ],
       },
 
@@ -20701,12 +20707,13 @@ const apps: RawApp[] = [
             key: 0,
             name: '视频',
             matches:
-              '[!(getChild(0).getChild(0).desc="Image attachment")] + @[desc="不用了，谢谢" || desc="关闭" || desc="我暂时不要" || desc="Close" || desc="No thanks" || desc="I’ll pass this time"][clickable=true] <3 ViewGroup <<(-n+8) [vid="bottom_ui_container" || vid="custom"]',
+              '[!(getChild(0).getChild(0).desc="Image attachment")] + @[desc="不用了，谢谢" || desc="关闭" || desc="我暂时不要" || desc="Close" || desc="No thanks" || desc="I’ll pass this time"][clickable=true] <(2,3) ViewGroup <<(-n+8) [vid="bottom_ui_container" || vid="custom"]',
             snapshotUrls: [
               'https://i.gkd.li/i/13797512',
               'https://i.gkd.li/i/19578085',
               'https://i.gkd.li/i/25865404',
               'https://i.gkd.li/i/28486200',
+              'https://i.gkd.li/i/35924966',
             ],
             // excludeSnapshotUrls: 'https://i.gkd.li/i/21978683',
             exampleUrls:
@@ -20821,15 +20828,24 @@ const apps: RawApp[] = [
       {
         key: 8,
         name: '局部广告',
+        fastQuery: true,
+        activityIds:
+          'com.google.android.apps.youtube.app.watchwhile.MainActivity',
         rules: [
           {
-            fastQuery: true,
-            activityIds:
-              'com.google.android.apps.youtube.app.watchwhile.MainActivity',
+            key: 0,
             matches:
               '@ImageView[clickable=true][index=parent.childCount.minus(1)] - [desc="更多选项"] < ViewGroup[childCount=2] < * < [vid="panel_header"]',
             snapshotUrls: 'https://i.gkd.li/i/23787178',
             excludeSnapshotUrls: 'https://i.gkd.li/i/25461943', // 误触(已修复)
+          },
+          {
+            key: 1,
+            matches:
+              '@ViewGroup[desc="Close"] <n ViewGroup < ViewGroup <2 [vid="results"]',
+            snapshotUrls: 'https://i.gkd.li/i/35990401',
+            exampleUrls:
+              'https://e.gkd.li/46fb2beb-5c07-416a-b83c-2a28c4d12cbb',
           },
         ],
       },
@@ -26030,9 +26046,16 @@ const apps: RawApp[] = [
         rules: [
           {
             key: 0,
+            activityIds: '.MainFrameActivity',
+            matches:
+              '[text*="通知权限"] +n [visibleToUser=true] > [text="取消"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/35910443',
+          },
+          {
+            key: 1,
             activityIds: [
               '.MainFrameActivity',
-              'com.jd.lib.message.messagecenter',
+              'com.jd.lib.message.messagecenter', //通配
             ],
             matches:
               '@ImageView[index=parent.childCount.minus(1)][clickable=true][visibleToUser=true] -n [text="开启消息通知"]',
@@ -26044,7 +26067,7 @@ const apps: RawApp[] = [
             ],
           },
           {
-            key: 1,
+            key: 2,
             activityIds: 'com.jd.lib.message.messagecenter',
             matches: '@[clickable=true] + [text^="打开系统通知"]',
             snapshotUrls: 'https://i.gkd.li/i/12839865',
@@ -30999,8 +31022,9 @@ const apps: RawApp[] = [
           {
             fastQuery: true,
             activityIds: '.MainActivity',
-            matches: '@[clickable=true] >2 TextView[text=""]',
+            matches: '@[clickable=true][top>1000] >2 TextView[text=""]',
             snapshotUrls: 'https://i.gkd.li/i/28312474',
+            excludeSnapshotUrls: 'https://i.gkd.li/i/35992994', //用 top>1000 排除误触
           },
         ],
       },
