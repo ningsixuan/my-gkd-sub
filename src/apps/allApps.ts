@@ -16773,6 +16773,32 @@ const apps: RawApp[] = [
     ],
   },
   {
+    id: 'com.eastmoney.android.choice',
+    name: 'Choice数据',
+    groups: [
+      {
+        key: 1,
+        name: '权限提示-通知权限',
+        desc: '点击[下次再说]',
+        matchTime: 10000,
+        actionMaximum: 1,
+        resetMatch: 'app',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds:
+              'com.eastmoney.android.module.launcher.internal.home.HomeActivity',
+            matches: [
+              '[text*="通知" || text*="消息"][visibleToUser=true]',
+              '[text="下次再说"][clickable=true]',
+            ],
+            snapshotUrls: 'https://i.gkd.li/i/36206171',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'com.eastmoney.android.fund',
     name: '天天基金',
     groups: [
@@ -17802,6 +17828,33 @@ const apps: RawApp[] = [
             matches:
               '[text="发送以下消息"] +n * > [text$="不再询问"][clickable=true]',
             snapshotUrls: 'https://i.gkd.li/i/25199524',
+          },
+        ],
+      },
+      {
+        key: 36,
+        name: '全屏广告-学生模式体验提示',
+        desc: '①点击[暂不体验] ②点击[我知道了]',
+        fastQuery: true,
+        matchRoot: true,
+        activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+        excludeActivityIds:
+          'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$',
+        rules: [
+          {
+            key: 0,
+            name: '①暂不体验',
+            matches:
+              '[visibleToUser=true][text*="学生模式"] <<n [id="android:id/content"] >n @[text="暂不体验"][id$="textView_rightButton1"][clickable=true][visibleToUser=true]',
+            snapshotUrls: 'https://i.gkd.li/i/36253629',
+          },
+          {
+            key: 1,
+            preKeys: [0],
+            name: '②我知道了',
+            matches:
+              '@TextView[childCount=0][text="我知道了"][visibleToUser=true] <n View < [childCount=1][id="app"] <<n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+            snapshotUrls: 'https://i.gkd.li/i/36253630',
           },
         ],
       },
@@ -35600,6 +35653,31 @@ const apps: RawApp[] = [
     ],
   },
   {
+    id: 'com.oceanwing.soundcore',
+    name: '安克影音',
+    groups: [
+      {
+        key: 1,
+        name: '权限提示-通知权限',
+        matchTime: 10000,
+        actionMaximum: 1,
+        resetMatch: 'app',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds:
+              'com.oceanwing.soundcore.activity.SoundCoreMainActivity',
+            matches: [
+              '[vid="tvContent"][text*="通知权限"]',
+              '[vid="tvCommonNegative"][text="取消"][visibleToUser=true]',
+            ],
+            snapshotUrls: 'https://i.gkd.li/i/36206231',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'com.oidalmn.donrv',
     name: '番喜视频',
     groups: [
@@ -45543,6 +45621,7 @@ const apps: RawApp[] = [
               'com.taobao.search.uniform.SearchActivity',
               'com.taobao.android.detail.alittdetail.TTDetailActivity',
               'com.taobao.tao.TBMainActivity',
+              'com.taobao.tao.welcome.Welcome',
             ],
             matches:
               '@[name$=".TextView" || name$=".Image"][clickable=true][childCount=0][width<150 && height<150][index=parent.childCount.minus(1)] <n View >(1,2,3) [id=null][text$="用" || text$="收下" || text*="立减"] <<n WebView[vid="poplayer_inner_view"]',
@@ -45553,6 +45632,7 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/24982514',
               'https://i.gkd.li/i/26044614',
               'https://i.gkd.li/i/28312957',
+              'https://i.gkd.li/i/36253628',
             ],
           },
           {
@@ -65535,6 +65615,26 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/35617837',
             exampleUrls:
               'https://e.gkd.li/6caaac84-332b-4027-8f43-28cbf717c409',
+          },
+        ],
+      },
+      {
+        key: 36,
+        name: '局部广告-视频页直播预约横幅',
+        desc: '关闭视频页中的直播预约横幅',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds:
+              'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
+            matches:
+              '[text*="直播"] +n [text="立即预约"] +n [vid="close"][clickable=true]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/36207930',
+              'https://i.gkd.li/i/36207988',
+            ],
+            exampleUrls:
+              'https://e.gkd.li/66b0381d-5735-47c7-a852-fbd0abe254b2',
           },
         ],
       },
