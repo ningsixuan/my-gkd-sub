@@ -4249,6 +4249,27 @@ const apps: RawApp[] = [
     ],
   },
   {
+    id: 'com.ai.venice',
+    name: 'Venice AI',
+    groups: [
+      {
+        key: 1,
+        name: '局部广告',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.MainActivity',
+            matches:
+              'SvgView < @Button[desc="关闭"][clickable=true] + Button[clickable=true] > [text="去探索"][clickable=false][visibleToUser=true]',
+            snapshotUrls: 'https://i.gkd.li/i/36310728',
+            exampleUrls:
+              'https://e.gkd.li/b03d0703-7544-452f-b565-e1176903d9e8',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'com.aiwu.market',
     name: '爱吾游戏宝盒',
     groups: [
@@ -9848,6 +9869,15 @@ const apps: RawApp[] = [
             matches:
               '@Image[clickable=true][width<100 && height<100] +3 * > [childCount=0][text="开心收下"] <<n [vid="browser_fragment_layout"]',
             snapshotUrls: 'https://i.gkd.li/i/28173171',
+          },
+          {
+            key: 9,
+            fastQuery: true,
+            activityIds:
+              'com.taobao.cainiao.logistic.ui.view.LogisticDetailActivity',
+            matches:
+              '@Image[clickable=true][childCount=0][visibleToUser=true] + View > [childCount=0][text="超时享"] <<n [vid="browser_fragment_layout"]',
+            snapshotUrls: 'https://i.gkd.li/i/36297860',
           },
         ],
       },
@@ -53960,6 +53990,20 @@ const apps: RawApp[] = [
           },
         ],
       },
+      {
+        key: 3,
+        name: '功能类-评论区自动展开更多回复',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.activity.recipe.RecipeDetailActivity',
+            matches: '[vid="expand_more_comment"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/36310418',
+            exampleUrls:
+              'https://e.gkd.li/b6641583-ab59-42e0-abef-cadb21aad0e6',
+          },
+        ],
+      },
     ],
   },
   {
@@ -54592,13 +54636,13 @@ const apps: RawApp[] = [
         key: 1,
         name: '全屏广告-弹窗广告',
         desc: '点击关闭',
-        matchTime: 10000,
-        actionMaximum: 1,
-        resetMatch: 'app',
         rules: [
           {
             key: 0,
             fastQuery: true,
+            matchTime: 10000,
+            actionMaximum: 1,
+            resetMatch: 'app',
             activityIds: [
               'com.xiaomi.shop2.activity.MainActivity',
               '.plugin.homepage.utils.AdDialog',
@@ -54613,10 +54657,21 @@ const apps: RawApp[] = [
           {
             key: 1,
             fastQuery: true,
+            matchTime: 10000,
+            actionMaximum: 1,
+            resetMatch: 'app',
             activityIds: 'com.xiaomi.shop2.activity.MainActivity',
             matches:
               '@ImageView[clickable=true][childCount=0][visibleToUser=true] <2 FrameLayout[childCount=2] < [id="android:id/content"]',
             snapshotUrls: 'https://i.gkd.li/i/22550140',
+          },
+          {
+            key: 2,
+            fastQuery: true,
+            activityIds: 'com.xiaomi.miot.store.mirn.RNMainActivity',
+            matches:
+              '@ImageView[childCount=0][visibleToUser=true] - ViewGroup > [text="恭喜您获得"]',
+            snapshotUrls: 'https://i.gkd.li/i/36286431',
           },
         ],
       },
@@ -55748,6 +55803,22 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/34877280',
             exampleUrls:
               'https://e.gkd.li/515fd995-ed06-4508-b1fb-a55cdd8c7888',
+          },
+        ],
+      },
+      {
+        key: 21,
+        name: '评价提示-评论区满意度询问',
+        desc: '这篇笔记下评论区满意度？-> x掉',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: 'com.xingin.matrix.notedetail.NoteDetailActivity',
+            matches:
+              'ImageView[vid=null][text=null][desc=null] < @[clickable=true][width<55 && height<55] - * >2 [childCount=5] - TextView[text$="评论区满意吗？"]',
+            snapshotUrls: 'https://i.gkd.li/i/36310228',
+            exampleUrls:
+              'https://e.gkd.li/b7c9d1e0-d889-42d8-9365-625c5a5ef08d',
           },
         ],
       },
