@@ -5663,6 +5663,24 @@ const apps: RawApp[] = [
           },
         ],
       },
+      {
+        key: 9,
+        name: '通知提示-VIVO-关闭超级守护弹窗',
+        desc: '安装完成后弹出窗口(关闭此功能状态下)',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.NewInstallInstalling',
+            matches: [
+              '[vid="iv_super_guard_guide_image"] + [vid="tv_super_guard_guide_title"][visibleToUser=true]', // 定位标题
+              '[vid="vbutton_title"] <<2 @Button[clickable=true][desc!=null] <2 [vid="buttonbarPanel"]', // 点击[取消]
+            ],
+            snapshotUrls: 'https://i.gkd.li/i/36364066',
+            exampleUrls:
+              'https://e.gkd.li/7a3e26e9-09a1-4237-b987-18e16d46d93a',
+          },
+        ],
+      },
     ],
   },
   {
@@ -30001,9 +30019,9 @@ const apps: RawApp[] = [
             key: 3,
             name: '0.01开通7天VIP',
             action: 'clickCenter', // 无障碍点击无效
-            anyMatches: [
+            matches: [
               '@View[childCount=2][index=1] >2 [text$="天体验卡" || text^="VIP"][visibleToUser=true]', // 优先使用自身快查
-              '@[text$="天体验卡" || text^="VIP" || desc$="天体验卡" || desc^="VIP"][visibleToUser=true] < [index=parent.childCount.minus(1)] <n * <2 [childCount=2] <<5 [id="android:id/content"]', // 退而求其次
+              '[text$="天体验卡" || text^="VIP" || desc$="天体验卡" || desc^="VIP"][visibleToUser=true] < [index=parent.childCount.minus(1)] <n @* <2 [childCount=2] <<5 [id="android:id/content"]', // 退而求其次
             ],
             position: {
               left: 'width * 0.90',
@@ -42101,12 +42119,16 @@ const apps: RawApp[] = [
           {
             key: 2,
             fastQuery: true,
-            activityIds: 'com.zm.wfsdk.core.activity.WfInterstitialActivity',
+            activityIds: [
+              'com.zm.wfsdk.core.activity.WfInterstitialActivity',
+              'com.zm.adxsdk.core.activity.WfTranslucentNoTitleActivity',
+            ],
             matches:
-              '@[vid="wf_interstitial_close_iv"] < * >5 [vid="wf_interstitial_action_tv"]',
+              '@[clickable=true][id*="close"] + [visibleToUser=true] >4 [text="摇动或点击图片" || text*="第三方应用"]',
             snapshotUrls: [
               'https://i.gkd.li/i/14927523',
               'https://i.gkd.li/i/15320417',
+              'https://i.gkd.li/i/36320353',
             ],
           },
           {
@@ -42149,27 +42171,39 @@ const apps: RawApp[] = [
       },
       {
         key: 4,
-        name: '局部广告-连接WiFi界面右侧悬浮广告',
+        name: '局部广告-右侧悬浮广告',
         rules: [
           {
             key: 0,
             fastQuery: true,
-            activityIds: 'com.wifitutu.ui.main.MainActivity',
+            activityIds: [
+              'com.wifitutu.ui.main.MainActivity',
+              'com.wifitutu.ui.main.HomeMainActivity',
+            ],
             matches: '[vid="img_close"]',
-            snapshotUrls: 'https://i.gkd.li/i/15284722',
+            snapshotUrls: [
+              'https://i.gkd.li/i/15284722',
+              'https://i.gkd.li/i/36319636',
+            ],
           },
         ],
       },
       {
         key: 5,
-        name: '局部广告-[我的]界面广告卡片',
+        name: '局部广告',
         rules: [
           {
             key: 0,
             fastQuery: true,
-            activityIds: 'com.wifitutu.ui.main.MainActivity',
+            activityIds: [
+              'com.wifitutu.ui.main.MainActivity',
+              'com.wifitutu.ui.main.HomeMainActivity',
+            ],
             matches: '[vid="native_express_ad_close"]',
-            snapshotUrls: 'https://i.gkd.li/i/15284730',
+            snapshotUrls: [
+              'https://i.gkd.li/i/15284730',
+              'https://i.gkd.li/i/36319636',
+            ],
           },
         ],
       },
@@ -44442,14 +44476,57 @@ const apps: RawApp[] = [
             activityIds: [
               'com.ss.android.ugc.aweme.main.MainActivity',
               'com.bytedance.locallife.page.pdp.LifePdpActivity',
+              'com.android.ttcjpaysdk.base.ui.dialog.CJPayLynxStandardKeepActivity',
             ],
             matches: '[visibleToUser=true][desc^="放弃支付"]',
             snapshotUrls: [
               'https://i.gkd.li/i/30941609',
               'https://i.gkd.li/i/31027911',
+              'https://i.gkd.li/i/35936491',
             ],
             exampleUrls:
               'https://e.gkd.li/f93e7986-a67c-4f9f-a553-82d683a0d42e',
+          },
+        ],
+      },
+      {
+        key: 2,
+        name: '功能类-选择[继续支付]',
+        desc: '(⚠️与上一条规则互斥,不要同时启用) 点击[继续支付]',
+        rules: [
+          {
+            activityIds: [
+              'com.ss.android.ugc.aweme.main.MainActivity',
+              'com.bytedance.locallife.page.pdp.LifePdpActivity',
+              'com.android.ttcjpaysdk.base.ui.dialog.CJPayLynxStandardKeepActivity',
+            ],
+            matches: '[visibleToUser=true][desc^="继续支付"]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/30941609',
+              'https://i.gkd.li/i/31027911',
+              'https://i.gkd.li/i/35936491',
+            ],
+            exampleUrls:
+              'https://e.gkd.li/f93e7986-a67c-4f9f-a553-82d683a0d42e',
+          },
+        ],
+      },
+      {
+        key: 3,
+        name: '功能类-自动[确认切换]支付方式',
+        desc: '坐标点击[仍要切换]',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds:
+              'com.android.ttcjpaysdk.base.ui.dialog.CJPayLynxStandardKeepActivity',
+            position: {
+              left: 'width * 0.2443',
+              top: 'height * 0.8514',
+            },
+            matches:
+              '@ViewGroup[visibleToUser=true][height<700][childCount=0] -2 ScrollView[width=getPrev(3).width] < FrameLayout[childCount=3] < * < * < [id="android:id/content"]',
+            snapshotUrls: 'https://i.gkd.li/i/36275739',
           },
         ],
       },
@@ -54673,6 +54750,14 @@ const apps: RawApp[] = [
               '@ImageView[childCount=0][visibleToUser=true] - ViewGroup > [text="恭喜您获得"]',
             snapshotUrls: 'https://i.gkd.li/i/36286431',
           },
+          {
+            key: 3,
+            fastQuery: true,
+            activityIds: 'com.xiaomi.shop2.activity.MainActivity',
+            matches:
+              'ViewGroup[clickable=true][childCount=0] + ViewGroup + ImageView[childCount=0][visibleToUser=true] + @ImageView[childCount=0][visibleToUser=true][width<180 && height<180] <4 ViewGroup[childCount=4] < ViewGroup < FrameLayout < FrameLayout < FrameLayout < [vid="layout_root"]',
+            snapshotUrls: 'https://i.gkd.li/i/36384542',
+          },
         ],
       },
       {
@@ -55816,6 +55901,26 @@ const apps: RawApp[] = [
             activityIds: 'com.xingin.matrix.notedetail.NoteDetailActivity',
             matches:
               'ImageView[vid=null][text=null][desc=null] < @[clickable=true][width<55 && height<55] - * >2 [childCount=5] - TextView[text$="评论区满意吗？"]',
+            snapshotUrls: 'https://i.gkd.li/i/36310228',
+            exampleUrls:
+              'https://e.gkd.li/b7c9d1e0-d889-42d8-9365-625c5a5ef08d',
+          },
+        ],
+      },
+      {
+        key: 22,
+        name: '功能类-自动展开系统折叠评论',
+        desc: '展开疑似广告、不友好、无意义内容',
+        actionMaximum: 2,
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: [
+              'com.xingin.matrix.notedetail.NoteDetailActivity',
+              'com.xingin.matrix.detail.activity.DetailFeedActivity',
+            ],
+            matches:
+              '@ViewGroup[clickable=true][childCount=3] > ImageView[vid="foldIconView"] + [vid="foldTitleTV"] + [vid="foldDescTV"]',
             snapshotUrls: 'https://i.gkd.li/i/36310228',
             exampleUrls:
               'https://e.gkd.li/b7c9d1e0-d889-42d8-9365-625c5a5ef08d',
@@ -57209,6 +57314,7 @@ const apps: RawApp[] = [
       {
         key: 9,
         name: '功能类-多多视频每日自动签到',
+        desc: '①点击[领取今日现金] ②点击[明日再来领]',
         fastQuery: true,
         matchTime: 10000,
         actionMaximum: 1,
@@ -57220,7 +57326,7 @@ const apps: RawApp[] = [
         rules: [
           {
             key: 0,
-            name: '①自动签到',
+            name: '①点击[领取今日现金]',
             matches:
               '@[clickable=true] >(1,2) [text="领取今日现金"][visibleToUser=true]',
             snapshotUrls: [
@@ -57228,14 +57334,21 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/13372677',
               'https://i.gkd.li/i/35172532',
             ],
+            exampleUrls:
+              'https://e.gkd.li/eca9b6c7-2bde-4169-b647-0ec0993b2944',
           },
           {
-            preKeys: [0],
             key: 1,
-            name: '②签到后关闭弹窗',
+            preKeys: [0],
+            name: '②点击[明日再来领]',
             matches:
-              '@[clickable=true] >(1,2) [text="明日继续来领"][visibleToUser=true]',
-            snapshotUrls: 'https://i.gkd.li/i/13205634',
+              '@[clickable=true] >(1,2) [text="明日继续来领" || text^="明日再来领"][visibleToUser=true]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/13205634',
+              'https://i.gkd.li/i/36318862',
+            ],
+            exampleUrls:
+              'https://e.gkd.li/09494c02-cc8c-469b-83be-35d12fb64d33',
           },
         ],
       },
@@ -65021,7 +65134,7 @@ const apps: RawApp[] = [
             ],
           },
           {
-            key: 4,
+            key: 3,
             activityIds: [
               '.MainActivityV2',
               'com.bilibili.vip.web.VipWebActivity',
@@ -65036,6 +65149,13 @@ const apps: RawApp[] = [
             excludeSnapshotUrls: 'https://i.gkd.li/i/34777480', //已折叠, [vid="vip_panel"][height=243]
             exampleUrls:
               'https://e.gkd.li/41a7f3ae-c01d-4f1e-a90a-5fefa4606393',
+          },
+          {
+            key: 4,
+            activityIds: 'com.bilibili.vip.web.VipWebActivity',
+            matches:
+              '@Button[desc="收起收银台"] -2 [index=0][text*="套餐"] < View < AlertDialog < View <5 View < WebView < WebView < [vid="webview"]',
+            snapshotUrls: 'https://i.gkd.li/i/36318508',
           },
           {
             key: 5,
