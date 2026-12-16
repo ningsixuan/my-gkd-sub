@@ -7913,6 +7913,7 @@ const apps: RawApp[] = [
           '.tblauncher.MainTabActivity',
           '.pb.pb.main.PbActivity',
           '.forum.ForumActivity',
+          '.LogoActivity',
         ],
         rules: [
           {
@@ -8041,7 +8042,7 @@ const apps: RawApp[] = [
             preKeys: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
             name: '②点击[不感兴趣]', // 直接结束, 无需第三段
             matches:
-              '@View[clickable=true][visibleToUser=true] - [text^="选择不喜欢"]',
+              '@View[clickable=true][visibleToUser=true] - [text^="选择不喜欢" || text^="对这条内容不太满意"]',
             exampleUrls: [
               'https://e.gkd.li/67a159e7-59ea-45f6-909c-7a681c4d3838',
               'https://e.gkd.li/5f9ebe98-dfd1-41a4-bb93-b1a45aa00549',
@@ -8050,6 +8051,7 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/16595134',
               'https://i.gkd.li/i/16595511',
               'https://i.gkd.li/i/16595113',
+              'https://i.gkd.li/i/36399733',
             ],
           },
           {
@@ -15606,6 +15608,19 @@ const apps: RawApp[] = [
               '@ImageView[desc*="close"] <n View < View <2 View < ComposeView < [id="android:id/content"]',
             snapshotUrls: 'https://i.gkd.li/i/35824585',
           },
+          {
+            key: 10,
+            name: '坐标点击[x]掉电商惊喜券',
+            activityIds: '.pages.main.MainFragmentActivity',
+            position: {
+              left: 'width * 0.5',
+              bottom: 'height * 0.0469',
+              // top: 'height * 0.9531',
+            },
+            matches:
+              '@ViewGroup[visibleToUser=true][childCount=0][width>500] < [childCount=1] < [childCount=1] < [childCount=1] < ViewFactoryHolder[childCount=1] < View[childCount=1] < ComposeView[childCount=1] < [childCount=1] < [id="android:id/content"][childCount=1]',
+            snapshotUrls: 'https://i.gkd.li/i/36386961',
+          },
         ],
       },
       {
@@ -22659,6 +22674,34 @@ const apps: RawApp[] = [
           },
         ],
       },
+      {
+        key: 6,
+        name: '功能类-安装应用时自动[忽略]安全检测',
+        desc: '①点击[忽略检测] ②确认[忽略]',
+        fastQuery: true,
+        actionMaximum: 1,
+        activityIds: '.biz_safety_check_core.activity.RiskAppDetailActivityV2',
+        rules: [
+          {
+            key: 1,
+            name: '①点击[忽略检测]',
+            matches: [
+              '[text*="未经荣耀安全审核"][visibleToUser=true]',
+              '[text="忽略检测"][clickable=true]',
+            ],
+            snapshotUrls: 'https://i.gkd.li/i/36381785',
+          },
+          {
+            key: 2,
+            preKeys: [1],
+            name: '②确认[忽略]',
+            matches: '[text="忽略"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/36381770',
+            exampleUrls:
+              'https://e.gkd.li/b2b9a55d-debc-4a00-8492-9c1a35c61f02',
+          },
+        ],
+      },
     ],
   },
   {
@@ -27740,17 +27783,18 @@ const apps: RawApp[] = [
         activityIds: [
           '.activity.manyquestionsearch.activity.PicManySearchActivity',
           '.picturesearch.pages.whole.PicManySearchNewV3Activity',
+          '.picturesearch.pages.whole.PicManySearchPortraitResultV3Activity',
         ],
         rules: [
           {
             key: 1,
             name: '①点击[关闭]',
-            matches:
-              '[width>700][height<300] >(2,3) [text="关闭"][clickable=true]',
+            matches: '[childCount=2] >(2,3) [text="关闭"][clickable=true]',
             snapshotUrls: [
               'https://i.gkd.li/i/33854308',
               'https://i.gkd.li/i/34192315',
               'https://i.gkd.li/i/35073276',
+              'https://i.gkd.li/i/36416580',
             ],
             exampleUrls:
               'https://e.gkd.li/e81f7bbd-a5ce-4b57-b09a-185bd9529c9d',
@@ -27760,7 +27804,10 @@ const apps: RawApp[] = [
             preKeys: [1],
             name: '②点击[知道了]',
             matches: '[text="知道了"][clickable=true]',
-            snapshotUrls: 'https://i.gkd.li/i/34192316',
+            snapshotUrls: [
+              'https://i.gkd.li/i/34192316',
+              'https://i.gkd.li/i/36416593',
+            ],
             exampleUrls:
               'https://e.gkd.li/fc3499a7-a8a7-4b7d-9f47-71814bf7e811',
           },
@@ -28864,6 +28911,40 @@ const apps: RawApp[] = [
             activityIds: '.promotion.AdDialogActivity',
             matches: '[vid="icClose"]',
             snapshotUrls: 'https://i.gkd.li/i/12840924',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'com.kylin.read',
+    name: '红果免费漫剧',
+    groups: [
+      {
+        key: 1,
+        name: '功能类-[上滑]继续观看剧集',
+        desc: '出现 广告 时上滑跳过',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds:
+              'com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity',
+            swipeArg: {
+              start: {
+                x: 'screenWidth/2',
+                y: 'screenHeight * 0.7',
+              },
+              end: {
+                x: 'screenWidth/2',
+                y: 'screenHeight * 0.3',
+              },
+              duration: 200,
+            },
+            matches:
+              '@[desc="广告"][visibleToUser=true] < [index=parent.childCount.minus(1)] <n ViewGroup < FrameLayout < FrameLayout < * < [vid="container"]',
+            snapshotUrls: 'https://i.gkd.li/i/36392050',
+            exampleUrls:
+              'https://e.gkd.li/090a6c08-9e4b-4544-810f-b0283fc5abeb',
           },
         ],
       },
@@ -41494,6 +41575,38 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/35618150',
             exampleUrls:
               'https://e.gkd.li/d1c32315-a360-440d-8a87-d0e810a01377',
+          },
+        ],
+      },
+      {
+        key: 32,
+        name: '全屏广告-超话头衔收集瓶弹窗',
+        desc: '点击×掉',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.page.ProfileInfoActivity',
+            matches:
+              '@[clickable=true][childCount=1][width<120 && height<120] <2 [vid="pd_mullottie_content"]',
+            snapshotUrls: 'https://i.gkd.li/i/35876279',
+            exampleUrls:
+              'https://e.gkd.li/6b901a1b-9664-46d1-8ba3-02697116cc81',
+          },
+        ],
+      },
+      {
+        key: 33,
+        name: '全屏广告-优质博主推荐弹窗',
+        desc: '点击×掉',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: '.page.recommend.AccountRecommendActivity',
+            matches:
+              '@Button[vid="recommend_close_activity"][clickable=true][width<160 && height<160]',
+            snapshotUrls: 'https://i.gkd.li/i/36386968',
+            exampleUrls:
+              'https://e.gkd.li/f1d81d1d-17f6-40b8-8a66-5a78c7872295',
           },
         ],
       },
@@ -54625,6 +54738,22 @@ const apps: RawApp[] = [
             preKeys: [0],
             matches: '@[clickable=true] >2 [text="应用升级"]',
             snapshotUrls: 'https://i.gkd.li/i/26096406',
+          },
+        ],
+      },
+      {
+        key: 17,
+        name: '功能类-自动[展开]更新内容',
+        desc: '应用升级页面, 点击[展开]',
+        rules: [
+          {
+            fastQuery: true,
+            actionCd: 300,
+            activityIds: '.ui.UpdateListActivity',
+            matches: '[vid="expand_button"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/36413165',
+            exampleUrls:
+              'https://e.gkd.li/bde48ace-55d1-4d1c-bd8f-70e41e10a514',
           },
         ],
       },
