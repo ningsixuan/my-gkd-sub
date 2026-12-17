@@ -21294,6 +21294,22 @@ const apps: RawApp[] = [
         ],
       },
       {
+        key: 3,
+        name: '全屏广告-卡券兑换成功弹窗',
+        desc: 'x掉',
+        rules: [
+          {
+            fastQuery: true,
+            activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
+            matches:
+              '@Image[clickable=true][width<90] - [text="兑换成功"] < View < View < [id="sueecss_dlalog"] <n [id="app"] < View < * < * < [vid="patmentwebview"]',
+            snapshotUrls: 'https://i.gkd.li/i/36491842',
+            exampleUrls:
+              'https://e.gkd.li/fb7890e1-4465-44b6-9375-f9e5d568dc21',
+          },
+        ],
+      },
+      {
         key: 10,
         name: '权限提示-通知权限',
         desc: '请求推送通知弹窗，点击取消',
@@ -36977,7 +36993,7 @@ const apps: RawApp[] = [
       {
         key: 1,
         name: '功能类-[上滑]继续看短剧',
-        desc: '出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集]时,每5秒[上滑]1次',
+        desc: '出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集/合集]时,每5秒[上滑]1次',
         fastQuery: true,
         activityIds: [
           'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity', //A
@@ -37026,11 +37042,12 @@ const apps: RawApp[] = [
               '[text*="剧备字" || text="全屏观看"][height>0]', //2️⃣
               'TextView[text$="%"][text.length<5][height>-50 && height<1]', //3️⃣
             ],
-            matches: '[text="选集"][visibleToUser=false]',
+            matches: '[text="选集" || text^="合集"][visibleToUser=false]',
             snapshotUrls: [
               'https://i.gkd.li/i/32429827', //A [直播间]
               'https://i.gkd.li/i/32429877', //B 横屏
               'https://i.gkd.li/i/32429830', //C [游戏]
+              'https://i.gkd.li/i/36506834', //A [游戏], text^="合集"
             ],
             excludeSnapshotUrls: [
               'https://i.gkd.li/i/32430107', //A 显示[选集]时,停止匹配
@@ -48077,11 +48094,11 @@ const apps: RawApp[] = [
         key: 1,
         name: '局部广告',
         desc: '点击关闭',
+        fastQuery: true,
         rules: [
           {
             key: 0,
             name: '好友动态详情页广告',
-            fastQuery: true,
             activityIds: [
               'com.qzone.reborn.base.QZoneTransparentShellActivity',
               'com.qzone.reborn.base.QZoneShellActivity',
@@ -48101,7 +48118,6 @@ const apps: RawApp[] = [
             name: '推荐你试试这些玩法',
             activityIds:
               'com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity',
-            fastQuery: true,
             matches: '@[desc="关闭"] - [text="推荐你试试这些玩法"]',
             exampleUrls:
               'https://e.gkd.li/6cf71a22-0e21-4877-86a7-69d84353ad5a',
@@ -48110,7 +48126,6 @@ const apps: RawApp[] = [
           // 消息列表页面顶部广告
           {
             key: 2,
-            fastQuery: true,
             activityIds: '.activity.SplashActivity',
             matches:
               '@ImageView[desc="关闭"][clickable=true][childCount=0] -2 [text$="试用超级会员"][visibleToUser=true]',
@@ -48118,7 +48133,6 @@ const apps: RawApp[] = [
           },
           {
             key: 3,
-            fastQuery: true,
             activityIds: '.activity.SplashActivity',
             matches:
               '@ImageView[clickable=true][width<100 && height<100][desc="关闭" || desc=null][index!=0] <<n FrameLayout <(2,3) * <2 [childCount=4] <2 [vid="root"]',
@@ -48133,6 +48147,23 @@ const apps: RawApp[] = [
           },
           {
             key: 4,
+            activityIds: '.activity.SplashActivity',
+            matches: '@[clickable=true] > ImageView[width<62] - [text="推广"]',
+            snapshotUrls: 'https://i.gkd.li/i/36482741',
+            exampleUrls:
+              'https://e.gkd.li/509bf679-90a9-4762-9e78-88eab8c63038',
+          },
+          {
+            key: 5,
+            activityIds: '.activity.QPublicFragmentActivity',
+            matches:
+              'ImageView[clickable=true][width<87 && height<87] - [text^="立即" || text^="马上" || text*="查看"][text.length<6]',
+            snapshotUrls: 'https://i.gkd.li/i/36482738', //立即参与
+            exampleUrls:
+              'https://e.gkd.li/7007c684-1a9c-4835-a6d5-f0a5c00fca1e',
+          },
+          {
+            key: 6,
             actionDelay: 500, //太早点击,动画未加载完容易误触
             activityIds: '.activity.QPublicFragmentActivity',
             matches:
@@ -64124,6 +64155,31 @@ const apps: RawApp[] = [
             key: 2,
             matches: '@LinearLayout > [text="不感兴趣"]',
             snapshotUrls: 'https://i.gkd.li/i/12799995',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'org.breezyweather',
+    name: 'Breezy Weather',
+    groups: [
+      {
+        key: 1,
+        name: '功能类-打开app自动点击[体感温度]',
+        desc: '打开app只点击一次',
+        activityIds: '.ui.main.MainActivity',
+        fastQuery: true,
+        actionMaximum: 1,
+        resetMatch: 'app',
+        rules: [
+          {
+            matches:
+              '@[text="体感温度"][checked=false] <n [vid="hourly_block_button_group"][childCount=3]',
+            snapshotUrls: 'https://i.gkd.li/i/36311179',
+            excludeSnapshotUrls: 'https://i.gkd.li/i/36311153', // 已点击[体感温度]
+            exampleUrls:
+              'https://e.gkd.li/fe0571c3-b34a-4cce-a189-a3b6b0f5cd53',
           },
         ],
       },
