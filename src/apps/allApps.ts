@@ -5089,14 +5089,20 @@ const apps: RawApp[] = [
         rules: [
           {
             fastQuery: true,
-            activityIds: 'org.chromium.chrome.browser.ChromeTabbedActivity',
+            activityIds: [
+              'org.chromium.chrome.browser.ChromeTabbedActivity',
+              'org.chromium.chrome.browser.app.download.home.DownloadActivity',
+            ],
             matches: [
               '[text="文件可能有害"][visibleToUser=true]',
-              '[text="仍然下载"][visibleToUser=true]',
+              '[text="仍然下载"][clickable=true]',
+            ],
+            snapshotUrls: [
+              'https://i.gkd.li/i/24863365',
+              'https://i.gkd.li/i/36614288',
             ],
             exampleUrls:
               'https://e.gkd.li/7fd28568-a614-4dea-8928-56a20c5780b6',
-            snapshotUrls: 'https://i.gkd.li/i/24863365',
           },
         ],
       },
@@ -6333,6 +6339,38 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/28419120',
             exampleUrls:
               'https://e.gkd.li/2b889996-c96e-455e-acc6-dc3bfa9cd380',
+          },
+        ],
+      },
+      {
+        key: 8,
+        name: '功能类-[仍要安装]可能有害的应用',
+        desc: '(警告⚠️: 会跳过有害应用警告，请谨慎开启) ①展开[更多详情] ②点击[仍要安装]',
+        activityIds:
+          'com.google.android.finsky.protectdialogs.activity.PlayProtectDialogsActivity',
+        rules: [
+          {
+            key: 0,
+            name: '①展开[更多详情]',
+            matches:
+              '@[clickable=true] > [visibleToUser=true][text="更多详情"]',
+            snapshotUrls: 'https://i.gkd.li/i/36615077',
+            exampleUrls:
+              'https://e.gkd.li/e7daf228-569a-431b-afe6-e02336b76e46',
+          },
+          {
+            key: 1,
+            preKeys: [0],
+            name: '②坐标点击[仍要安装]',
+            position: {
+              left: 'width * 0.1',
+              // top: 'height * 0.8538',
+              bottom: 'height * 0.1462',
+            },
+            matches: '[visibleToUser=true][text*="仍要安装"]',
+            snapshotUrls: 'https://i.gkd.li/i/36615080',
+            exampleUrls:
+              'https://e.gkd.li/84718bbc-184e-4346-a1f0-bbb74994b703',
           },
         ],
       },
@@ -20550,14 +20588,20 @@ const apps: RawApp[] = [
       {
         key: 3,
         name: '局部广告-首页卡片',
-        desc: '邮件页顶部[试用Google Woekspace]',
+        desc: '邮件页顶部卡片广告',
         rules: [
           {
             fastQuery: true,
-            activityIds: 'com.google.android.gm.ui.MailActivityGmail',
+            activityIds: [
+              'com.google.android.gm.ui.MailActivityGmail',
+              'com.google.android.apps.gmail.libraries.mailactivity.MailActivityGmail',
+            ],
             matches:
-              'Button - View[desc=""] < @View[childCount=2][clickable=true][width=102 && height=102][visibleToUser=true] - TextView <n View[childCount>5 && childCount<10] <<3 ComposeView - LinearLayout <<2 [vid="thread_list_view"]',
-            snapshotUrls: 'https://i.gkd.li/i/30378474',
+              'Button - View[desc=""] < @View[childCount=2][clickable=true][width<200 && height<200] <3 View < View < View < ComposeView <2 LinearLayout < [vid="thread_list_view"]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/30378474',
+              'https://i.gkd.li/i/36617923',
+            ],
             exampleUrls:
               'https://e.gkd.li/357dc3c9-cf98-40b3-a01d-35bb8219dae8',
           },
@@ -23714,29 +23758,50 @@ const apps: RawApp[] = [
       {
         key: 7,
         name: '功能类-自动安装应用',
+        desc: '①[勾选]已了解风险 ②点击[继续安装/仍然安装] ③点击[完成]',
         fastQuery: true,
         activityIds:
           'com.huawei.appgallery.systeminstalldistservice.riskcheck.ui.activity.InstallDistActivity',
         rules: [
           {
             key: 0,
+            name: '①[勾选]已了解风险',
             matches:
               '[vid="hidden_card_checkbox"][checked=false][visibleToUser=true]',
+            snapshotUrls: 'https://i.gkd.li/i/18492709',
             exampleUrls:
               'https://e.gkd.li/2de4eb7c-964e-4b24-ab5f-1460c7993a0b',
-            snapshotUrls: 'https://i.gkd.li/i/18492709',
           },
           {
-            preKeys: [0],
             key: 1,
-            matches: '[text="继续安装"][visibleToUser=true]',
+            name: '①点击[了解风险]',
+            matches: '[text="了解风险"][clickable=true]',
             exampleUrls:
-              'https://e.gkd.li/6b79c349-8071-4598-a337-20a2f02df2f7',
-            snapshotUrls: 'https://i.gkd.li/i/18492712',
+              'https://e.gkd.li/c00587f9-20d4-42be-9425-3c3a1d8f9387',
+            snapshotUrls: 'https://i.gkd.li/i/36618232',
           },
+
+          // 第二段
           {
-            preKeys: [1],
-            key: 2,
+            key: 20,
+            preKeys: [0, 1],
+            name: '②点击[继续安装/仍然安装]',
+            matches: '[text="继续安装" || text="仍然安装"][clickable=true]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/18492712',
+              'https://i.gkd.li/i/36618233',
+            ],
+            exampleUrls: [
+              'https://e.gkd.li/6b79c349-8071-4598-a337-20a2f02df2f7',
+              'https://e.gkd.li/09b1b4a0-c751-429d-b881-816c7e61cbb5',
+            ],
+          },
+
+          // 第三段
+          {
+            key: 30,
+            preKeys: [20],
+            name: '③点击[完成]',
             matches: '[text="完成"][visibleToUser=true]',
             exampleUrls:
               'https://e.gkd.li/445fc7d4-8ee3-4f29-a79b-cd4c0d4fd11f',
@@ -26173,7 +26238,7 @@ const apps: RawApp[] = [
               'com.jd.lib.ttt.page.TTTMultiPageActivity',
             ],
             matches:
-              '[parent=null][right<getPrev(2).left.plus(200)] >n [width>100 && height>100] <(1,2) [childCount=2] > [name$="TextView" || name$="ImageView"][text=null || text=""][visibleToUser=true][height<88]',
+              '[parent=null][right<getPrev(2).left.plus(200)] >n [width>100 && width<350 && height>100] <(1,2) [childCount=2] > [name$="TextView" || name$="ImageView"][text=null || text=""][visibleToUser=true][height<88]',
             snapshotUrls: [
               'https://i.gkd.li/i/12642270',
               'https://i.gkd.li/i/13242002',
@@ -26184,6 +26249,7 @@ const apps: RawApp[] = [
             excludeSnapshotUrls: [
               'https://i.gkd.li/i/15110548', // [width=-40]
               'https://i.gkd.li/i/15077913', // [width=0]
+              'https://i.gkd.li/i/36618611', // 用 width<350 排除误触
             ],
           },
         ],
@@ -30136,7 +30202,7 @@ const apps: RawApp[] = [
       {
         key: 8,
         name: '功能类-全自动看广告领VIP',
-        desc: '⚠️二选一,广告一直看下去直到手动干预退出,适合需要领多天vip的用户,与单日规则互斥',
+        desc: '⚠️二选一,广告一直看下去直到手动干预退出,适合需要领多天vip的用户,与单日规则互斥 (版本越新,越难适配,建议使用低于 v19.1.0 的版本)',
         fastQuery: true,
         activityIds: 'com.ss.android.excitingvideo.ExcitingVideoActivity',
         rules: [
@@ -30277,9 +30343,9 @@ const apps: RawApp[] = [
               '[text="领取奖励" || text^="再看一个" || text="继续观看"][visibleToUser=true]',
             snapshotUrls: [
               'https://i.gkd.li/i/15140816', //再看一个获取1天VIP畅听  (v9.9.0)
-              'https://i.gkd.li/i/24521446', //再看一个获取30分钟
-              'https://i.gkd.li/i/24521416', //领取奖励
-              'https://i.gkd.li/i/24521516', //继续观看
+              'https://i.gkd.li/i/24521446', //再看一个获取30分钟 (v15.7.0)
+              'https://i.gkd.li/i/24521416', //领取奖励 (v15.7.0)
+              'https://i.gkd.li/i/24521516', //继续观看 (v15.7.0)
               // 'https://i.gkd.li/i/30292585', // v19.8.0 无可点击的节点
             ],
             exampleUrls:
@@ -30298,14 +30364,17 @@ const apps: RawApp[] = [
             preKeys: [22],
             name: '④弹窗-坐标点击[领取奖励]',
             versionCode: { minimum: 100191030 },
-            actionMaximum: 13, //领取奖励继续看视频(到第14个Ad后由 key42 接管)
+            actionMaximum: 13, //领取奖励继续看视频(到第14个Ad后由 key43 接管)
             position: {
               left: 'width * 0.50',
-              top: 'width * 0.85',
+              top: 'height * 0.7329',
             },
             matches:
               '@[childCount=2] + ImageView[index=parent.childCount.minus(1)] <n [childCount=5] <<5 [id="android:id/content"]',
-            snapshotUrls: 'https://i.gkd.li/i/27359717',
+            snapshotUrls: [
+              'https://i.gkd.li/i/27359717', // v19.1.0
+              'https://i.gkd.li/i/36609751', // v19.7.0
+            ],
           },
           {
             key: 43, //接管最后一个Ad观看点击结束
@@ -30315,11 +30384,14 @@ const apps: RawApp[] = [
             order: 1,
             position: {
               left: 'width * 0.50',
-              top: 'width * 1.00',
+              top: 'height * 1.1226',
             },
             matches:
               '@[childCount=2] + ImageView[index=parent.childCount.minus(1)] <n [childCount=5] <<5 [id="android:id/content"]',
-            snapshotUrls: 'https://i.gkd.li/i/27359717',
+            snapshotUrls: [
+              'https://i.gkd.li/i/27359717', // v19.1.0
+              'https://i.gkd.li/i/36609751', // v19.7.0
+            ],
           },
           {
             key: 44,
@@ -30337,7 +30409,7 @@ const apps: RawApp[] = [
              ** [top>getPrev(3).height.div(3)] 表示目标节点的 top 要大于屏幕高度的 1/3
              ** [bottom<getPrev(3).height.div(3).times(2)] 表示目标节点的 bottom 要小于屏幕高度的 2/3
              */
-            snapshotUrls: 'https://i.gkd.li/i/31580853',
+            snapshotUrls: 'https://i.gkd.li/i/31580853', // v20.7.0
           },
 
           // 5️⃣第五段
@@ -31250,7 +31322,6 @@ const apps: RawApp[] = [
         name: '功能类-签到成功弹窗',
         desc: '返回关闭弹窗',
         fastQuery: true,
-        matchTime: 10000,
         actionMaximum: 1,
         resetMatch: 'app',
         rules: [
@@ -31258,7 +31329,7 @@ const apps: RawApp[] = [
             action: 'back',
             matches: '[text*="签到成功"][text.length<10]',
             snapshotUrls: [
-              'https://i.gkd.li/i/13421535',
+              'https://i.gkd.li/i/36616524',
               'https://i.gkd.li/i/15048252',
             ],
           },
@@ -41203,14 +41274,20 @@ const apps: RawApp[] = [
       {
         key: 9,
         name: '权限提示-通知权限',
-        desc: '自动点击暂不开启',
-        fastQuery: true,
+        desc: '点击[暂不开启/x掉]',
         rules: [
           {
             key: 0,
+            fastQuery: true,
             activityIds: '.notifyguidev2.NotifyGuideV2Activity',
-            matches: '[text="暂不开启"][visibleToUser=true]',
-            snapshotUrls: 'https://i.gkd.li/i/18342279',
+            matches:
+              '[text="暂不开启" || vid="bt_cancel"][clickable=true][visibleToUser=true]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/18342279',
+              'https://i.gkd.li/i/36554828',
+            ],
+            exampleUrls:
+              'https://e.gkd.li/919e5627-fe35-45df-9de7-e0012c7ec2fd',
           },
         ],
       },
@@ -48157,13 +48234,27 @@ const apps: RawApp[] = [
             key: 5,
             activityIds: '.activity.QPublicFragmentActivity',
             matches:
-              'ImageView[clickable=true][width<87 && height<87] - [text^="立即" || text^="马上" || text*="查看"][text.length<6]',
+              '@ImageView[clickable=true][width<87 && height<87] - [text^="立即" || text^="马上" || text*="查看"][text.length<6]',
             snapshotUrls: 'https://i.gkd.li/i/36482738', //立即参与
             exampleUrls:
               'https://e.gkd.li/7007c684-1a9c-4835-a6d5-f0a5c00fca1e',
           },
           {
             key: 6,
+            activityIds:
+              'com.qzone.reborn.feedpro.activity.QzoneFriendFeedProActivity',
+            position: {
+              left: 'width * 0.9',
+              top: 'height * 0.5',
+            },
+            matches:
+              '@[desc*="广告"] <3 ViewGroup + [visibleToUser=true] > [text="今日"] -n [text="总量"]',
+            snapshotUrls: 'https://i.gkd.li/i/36618707',
+            exampleUrls:
+              'https://e.gkd.li/6224cb65-18e8-4b7b-981d-75edfe9d38d4',
+          },
+          {
+            key: 7,
             actionDelay: 500, //太早点击,动画未加载完容易误触
             activityIds: '.activity.QPublicFragmentActivity',
             matches:
@@ -51218,7 +51309,7 @@ const apps: RawApp[] = [
       {
         key: 1,
         name: '分段广告-主页信息流广告',
-        desc: '①点击右上角操作 ②点击[我不喜欢/屏蔽...]',
+        desc: '①识别普通广告 ②点击[我不喜欢/屏蔽...]（不处理推广帖子）',
         actionCd: 3000, // https://github.com/gkd-kit/subscription/issues/832
         fastQuery: true,
         activityIds: [
@@ -51262,12 +51353,10 @@ const apps: RawApp[] = [
             key: 3, //无快查
             activityIds: 'com.x.android.main.MainActivity',
             matches:
-              '[text^="Ad" || getChild(0).text$="推广"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
+              '[text^="Ad"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
             snapshotUrls: [
               'https://i.gkd.li/i/29085434', // Ad <ImageView>
               'https://i.gkd.li/i/34775442', // Ad <Button>
-              'https://i.gkd.li/i/32325884', // 已推广
-              'https://i.gkd.li/i/34022771', // 由 Cindy App 推广
               'https://i.gkd.li/i/34775454', // Ad from ...
             ],
           },
@@ -51654,6 +51743,49 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/33951005',
             exampleUrls:
               'https://e.gkd.li/5a072c9d-f214-49c0-9446-cc5b185c3664',
+          },
+        ],
+      },
+      {
+        key: 16,
+        name: '分段广告-主页信息流推广帖子',
+        desc: '通过隐藏该账号发布的内容，再撤销隐藏来达到移除推广帖子的目的',
+        actionCd: 3000,
+        activityIds: 'com.x.android.main.MainActivity',
+        rules: [
+          {
+            key: 0,
+            name: '①点击帖子右上角操作',
+            matches:
+              '[getChild(0).text$="推广"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/32325884',
+              'https://i.gkd.li/i/34022771',
+            ],
+            exampleUrls:
+              'https://e.gkd.li/6285db09-d909-471c-bab6-7438d739195d',
+          },
+          {
+            key: 1,
+            name: '②点击[隐藏]该用户',
+            preKeys: [0],
+            matches:
+              '@[clickable=true] > [visibleToUser=true][text^="隐藏 @" || text^="隱藏 @" || text^="Hide @"]',
+            snapshotUrls: 'https://i.gkd.li/i/36405432',
+            exampleUrls:
+              'https://e.gkd.li/d4216c88-bda1-40ae-988d-3c9aa3180306',
+          },
+          {
+            key: 2,
+            name: '③隐藏后-点击[撤销]隐藏',
+            preKeys: [1],
+            actionCd: 500,
+            actionDelay: 300,
+            matches:
+              '@View[visibleToUser=true] <3 [id="in_app_notification"] > [desc*="撤销" || desc*="撤銷" || desc*="Undo"]',
+            snapshotUrls: 'https://i.gkd.li/i/36405441',
+            exampleUrls:
+              'https://e.gkd.li/c7911794-1c00-4b48-9b6f-ad343ba977a7',
           },
         ],
       },
