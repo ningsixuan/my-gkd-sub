@@ -18899,10 +18899,19 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/35818023',
           },
           {
-            key: 1,
+            key: 1, //全局开屏-选择器4️⃣
             matches:
-              '@View[clickable=true][width<160 && height<160] - [width>=720] <2 FrameLayout[childCount=3] < * < [vid="splashAdContainer"]',
+              '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text*="落地页" || text*="三方APP"][visibleToUser=true]',
             snapshotUrls: 'https://i.gkd.li/i/35538338',
+          },
+          {
+            key: 2, //全局开屏-选择器6️⃣
+            matches:
+              '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc="virtualNode"] >(4,5) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动" || text*="落地页" || text*="三方APP"][visibleToUser=true]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/36686063',
+              'https://i.gkd.li/i/36686114',
+            ],
           },
         ],
       },
@@ -21350,6 +21359,23 @@ const apps: RawApp[] = [
             snapshotUrls: 'https://i.gkd.li/i/36491842',
             exampleUrls:
               'https://e.gkd.li/fb7890e1-4465-44b6-9375-f9e5d568dc21',
+          },
+        ],
+      },
+      {
+        key: 4,
+        name: '其他-已订业弹窗提醒',
+        desc: '点击x掉',
+        actionMaximum: 1,
+        resetMatch: 'app',
+        rules: [
+          {
+            fastQuery: true,
+            matches:
+              '[text="已订业务提醒"] + [vid="img_close"][clickable=true]',
+            snapshotUrls: 'https://i.gkd.li/i/36769933',
+            exampleUrls:
+              'https://e.gkd.li/16157acb-547e-407f-8e98-eb20d0c9cc97',
           },
         ],
       },
@@ -37953,18 +37979,26 @@ const apps: RawApp[] = [
       {
         key: 17,
         name: '功能类-书友圈自动[打卡]',
+        fastQuery: true,
+        actionDelay: 300,
+        forcedTime: 10000, //偶尔进了界面但不触发
+        actionMaximum: 1,
+        resetMatch: 'match',
         rules: [
           {
-            fastQuery: true,
-            actionDelay: 300,
-            forcedTime: 10000, //偶尔进了界面但不触发
-            actionMaximum: 1,
-            resetMatch: 'match',
+            key: 0,
             activityIds: '.ui.activity.CircleHomePageActivity',
             matches: '[text="打卡"] < [vid="layoutTopButton"]',
             snapshotUrls: 'https://i.gkd.li/i/31843604',
             exampleUrls:
               'https://e.gkd.li/a1fe7a7d-3863-4e5f-befc-47eae3a505f0',
+          },
+          {
+            key: 1,
+            activityIds: '.flutter.QDCircleFlutterActivity',
+            matches:
+              '[desc="发帖"] -n @View[desc="打卡"] <n View < View < View < View < FrameLayout < [id="android:id/content"]',
+            snapshotUrls: 'https://i.gkd.li/i/36771617',
           },
         ],
       },
@@ -58723,6 +58757,7 @@ const apps: RawApp[] = [
               'dev.xesam.chelaile.app.module.func.SplashActivity',
               'dev.xesam.chelaile.app.module.PanelHostActivity',
               'dev.xesam.chelaile.app.module.line.gray.LineDetailActivity',
+              'dev.xesam.chelaile.app.module.line.ui.linedetail.LineDetailActivity',
             ],
             matches:
               '@[vid="cll_all_pic_close_1"][visibleToUser=true] < FrameLayout +(1,2) LinearLayout[childCount=2] > [text$="广告"]',
@@ -58732,6 +58767,7 @@ const apps: RawApp[] = [
               'https://i.gkd.li/i/13062991',
               'https://i.gkd.li/i/13464325',
               'https://i.gkd.li/i/16987313',
+              'https://i.gkd.li/i/36741442',
             ],
           },
           {
@@ -62843,39 +62879,49 @@ const apps: RawApp[] = [
       {
         key: 2,
         name: '功能类-自动签到',
+        desc: '①点击[签到] ②点击[我知道了]',
+        fastQuery: true,
         rules: [
           {
             key: 0,
-            fastQuery: true,
             activityIds: '.view.main.MainActivity',
             matches: '[text="签到"][vid="tvSign"]',
             snapshotUrls: 'https://i.gkd.li/i/13931265',
-            excludeSnapshotUrls: 'https://i.gkd.li/i/22319703', // 避免点击首页签到按钮
+            excludeSnapshotUrls: 'https://i.gkd.li/i/22319703', // 排除首页的 [text="签到"][vid=null] 按钮
           },
           {
             key: 1,
             activityIds: '.MainActivity',
-            matches: '[desc="头像"] +3 @View[clickable=true] > [text="签到"]',
-            snapshotUrls: 'https://i.gkd.li/i/24376300',
-            excludeSnapshotUrls: [
-              'https://i.gkd.li/i/22319703',
-              'https://i.gkd.li/i/24563260',
+            matches:
+              '@[clickable=true][width>height] > [clickable=false][text="签到"]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/24376300',
+              'https://i.gkd.li/i/36766669',
+            ],
+            excludeSnapshotUrls: 'https://i.gkd.li/i/24563260', //用 [width>height] 排除
+          },
+
+          // 第二段
+          {
+            key: 20,
+            preKeys: [0],
+            activityIds: '.view.main.MainActivity',
+            matches:
+              '[vid="tvClose"][text="我知道了" || text="确定"][clickable=true][visibleToUser=true]',
+            snapshotUrls: [
+              'https://i.gkd.li/i/13931279', //确定
+              'https://i.gkd.li/i/20259829', //我知道了
+              'https://i.gkd.li/i/25125005', //我知道了
             ],
           },
           {
-            preKeys: [0, 1],
-            fastQuery: true,
-            activityIds: ['.view.main.MainActivity', '.MainActivity'],
-            anyMatches: [
-              '[text="确定"]',
-              '@[clickable=true] > [childCount=0][text="我知道了"]',
-              '[vid="tvClose"][text="我知道了"][clickable=true][visibleToUser=true]',
-            ],
+            key: 21,
+            preKeys: [1],
+            activityIds: '.MainActivity',
+            matches: '@[clickable=true] > [childCount=0][text="我知道了"]',
             snapshotUrls: [
-              'https://i.gkd.li/i/13931279',
-              'https://i.gkd.li/i/20259829',
               'https://i.gkd.li/i/24376307',
-              'https://i.gkd.li/i/25125005',
+              'https://i.gkd.li/i/36766675',
             ],
           },
         ],
