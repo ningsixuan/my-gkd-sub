@@ -4518,17 +4518,22 @@ const apps: RawApp[] = [
         name: '功能类-自动点击原图',
         fastQuery: true,
         actionMaximum: 1,
+        resetMatch: 'match',
         activityIds:
           'com.alibaba.android.dingtalk.photoui.activitys.AlbumActivity',
         rules: [
           {
             key: 0,
-            matches:
-              'CheckBox[vid="cb_send_origin"][text="原图"][checked=false]',
+            matches: 'CheckBox[text="原图"][checked=false]',
             snapshotUrls: [
               'https://i.gkd.li/i/13309648', //未选中 [checked=false]
               'https://i.gkd.li/i/13309845', //已选中 [checked=true]
             ],
+          },
+          {
+            key: 1,
+            matches: '@[clickable=true] >2 [text="原图"][clickable=false]',
+            snapshotUrls: 'https://i.gkd.li/i/36844338',
           },
         ],
       },
@@ -33737,20 +33742,21 @@ const apps: RawApp[] = [
       {
         key: 15,
         name: '功能类-应用信息页-自启动提示',
-        desc: '点击[知道了]/[关闭]',
-        fastQuery: true,
-        activityIds: 'com.miui.appmanager.ApplicationsDetailsActivity',
+        desc: '点击[知道了/关闭/确定]',
         rules: [
           {
             key: 0,
-            action: 'back',
-            matches: '[text^="开启自启动"]',
-            snapshotUrls: 'https://i.gkd.li/i/15524706',
-          },
-          {
-            key: 1,
-            matches: ['[text^="关闭自启动后将导致"]', '[text="关闭"]'],
-            snapshotUrls: 'https://i.gkd.li/i/15531343',
+            fastQuery: true,
+            activityIds: 'com.miui.appmanager.ApplicationsDetailsActivity',
+            matches: [
+              '[vid="message"][text*="自启动"]',
+              '[text="知道了" || text="关闭" || text="确定"][clickable=true]',
+            ],
+            snapshotUrls: [
+              'https://i.gkd.li/i/15524706', //知道了
+              'https://i.gkd.li/i/15531343', //关闭
+              'https://i.gkd.li/i/34970577', //确定
+            ],
           },
         ],
       },
@@ -55928,13 +55934,14 @@ const apps: RawApp[] = [
           {
             key: 1,
             matches:
-              'Button[text="立即安装" || text="Install now"] + Button[text="稍后再说" || text="Later"]',
+              'Button[text="立即安装" || text="Install now" || text="立即升级"] + Button[text="稍后再说" || text="Later"]',
             exampleUrls:
               'https://e.gkd.li/7064a569-fcdd-44e2-b4d1-c55e093f4a02',
             snapshotUrls: [
               'https://i.gkd.li/i/15283162',
               'https://i.gkd.li/i/30352967',
               'https://i.gkd.li/i/32207987', // Later
+              'https://i.gkd.li/i/36845898',
             ],
           },
         ],
@@ -62929,13 +62936,15 @@ const apps: RawApp[] = [
         priorityTime: 10000,
         rules: [
           {
-            key: 0,
+            key: 0, //全局开屏-选择器4️⃣
             matches:
-              '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭"][visibleToUser=true]',
+              '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text*="落地页" || text*="三方APP"][visibleToUser=true]',
             snapshotUrls: [
               'https://i.gkd.li/i/13842826',
               'https://i.gkd.li/i/13939089',
               'https://i.gkd.li/i/14260635',
+              'https://i.gkd.li/i/36844508',
+              'https://i.gkd.li/i/36844510',
             ],
           },
           {
